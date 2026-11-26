@@ -297,6 +297,21 @@
     .home-intro{margin-bottom:20px}
   }
 
+  /* ---------- faq ---------- */
+  .faq{max-width:820px}
+  .faq h2{margin:4px 0 8px;font-size:23px;letter-spacing:.2px}
+  .faq .lede{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.65}
+  .faq section{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:15px 18px 13px;margin:0 0 12px}
+  .faq h3{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:1.1px;
+    color:var(--accent2);font-weight:700}
+  .faq h4{margin:14px 0 4px;font-size:14.5px;font-weight:650;color:#e8eef6}
+  .faq h4:first-of-type{margin-top:8px}
+  .faq p{margin:0;color:#c6d1e0;font-size:13.5px;line-height:1.65}
+  .faq p+p{margin-top:8px}
+  .faq code{background:#171c24;padding:1px 5px;border-radius:4px;color:#cfd9e6;font-size:12.5px}
+  .faq b{color:#e8eef6}
+
   /* right-hand gutter reserved for future ads */
   @media (min-width:1400px){
     header{padding-right:318px}
@@ -314,6 +329,26 @@
 <meta property="og:url" content="https://niborbinko.github.io/tfcanvil/">
 <meta name="twitter:card" content="summary">
 <meta name="google-site-verification" content="XPGLkPsmEvALaYO2MA_dGrlW8Tgtf59csK30Rb1vBr0" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the TFC Forgery Companion?","acceptedAnswer":{"@type":"Answer","text":"One offline page with three tools for TerraFirmaCraft forging: look up any of the 774 anvil recipes with its shortest step order and exact target, solve alloy mixes down to the millibucket, or browse every rock type and the ores that spawn in it. Pick a section from the cards on the home page or the tabs at the top."}},
+{"@type":"Question","name":"Do I need an account or an internet connection?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads once and then works offline. Your favorites, seeds, mod filters and last-opened tab are stored only in this browser — clearing site data resets everything back to the defaults."}},
+{"@type":"Question","name":"How do I use the Anvil Table?","acceptedAnswer":{"@type":"Answer","text":"Type your world seed in the box above the table — every row recomputes instantly. Press the forge buttons in the shown order (left to right); the last three chips, highlighted gold, are the ones the recipe rules actually inspect."}},
+{"@type":"Question","name":"What does the exact target number mean?","acceptedAnswer":{"@type":"Answer","text":"It is the work value the recipe needs, printed in gold under the step count. It appears on the anvil GUI at 13 + work px from the left of the progress bar. Because every sequence shown here is the shortest possible one, recipes with apply_forging_bonus come out Perfectly Forged every time."}},
+{"@type":"Question","name":"How does the seed box remember my seeds?","acceptedAnswer":{"@type":"Answer","text":"Seeds you type are remembered in this browser: click the seed box again to re-pick any earlier one, and press Set default to make a seed load automatically the next time you open the page. A fresh browser starts at 0."}},
+{"@type":"Question","name":"What does the “Made from” column show?","acceptedAnswer":{"@type":"Answer","text":"The materials the recipe accepts — tags usually allow several interchangeable items. One is drawn with its chain (ingot, double ingot, double sheet, nugget… anything no anvil recipe produces); click the +N chip next to it to see the remaining options. Materials that share a display name (for example the aluminium/aluminum spellings) are shown once, keeping the better sprite. The icon on the right is the product."}},
+{"@type":"Question","name":"What does the Mods button do?","acceptedAnswer":{"@type":"Answer","text":"It ticks which of the 38 recipe sources are shown — all on by default, which is the full HTFC4 pack — and your choice is remembered. Where the pack overrides a mod’s own recipe file, the pack version is the one used; that is also what happens in-game."}},
+{"@type":"Question","name":"How do favorites work?","acceptedAnswer":{"@type":"Answer","text":"Click the star next to a recipe to keep it. Your picks are saved in this browser and reappear after a reload; pick View: favorites only to see just those, or use Clear all favorites to start over."}},
+{"@type":"Question","name":"Are the step orders and targets accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Target values were cross-checked against a Java reimplementation of Minecraft’s Xoroshiro128PlusPlus + forkPositional().fromHashOf(recipeId).nextInt(74) over 18,104 (seed, recipe) pairs with zero mismatches, and every step order was replayed under in-game rules, matching TFC’s own calculateOptimalStepsToTarget exactly."}},
+{"@type":"Question","name":"How do I use the Alloy Calculator?","acceptedAnswer":{"@type":"Answer","text":"Pick an alloy, then type a whole number of mB into any component’s box to lock it (press ✕ or clear the box to unlock). With nothing locked, each row shows how much of that metal you need for 1 ingot (100 mB). Lock one component and the page solves the mix for you: every other component gets its possible mB range and the total gets a range too. Lock them all and it reports the exact total, the ingot equivalent, and each component’s real percentage with a ✓/✗ against the recipe window."}},
+{"@type":"Question","name":"What do the mB ranges mean?","acceptedAnswer":{"@type":"Answer","text":"They are exact: every combination inside them satisfies min · total ≤ component ≤ max · total for all metals at once — the same rule the game checks when you pour the fluids — and no value outside them can. Red means the locks you typed cannot form a valid alloy."}},
+{"@type":"Question","name":"What units are used?","acceptedAnswer":{"@type":"Answer","text":"Millibuckets of fluid; 100 mB = 1 ingot."}},
+{"@type":"Question","name":"Why do some numbers differ from vanilla TFC?","acceptedAnswer":{"@type":"Answer","text":"The pack’s own recipes are used, so where HTFC4 overrides TFC (bismuth bronze, stainless steel, the three andesite alloys) you get the pack numbers."}},
+{"@type":"Question","name":"How do I read the Rocks & Ores page?","acceptedAnswer":{"@type":"Answer","text":"Each card is one rock type, grouped into the four geology families from TFC’s field guide; under it sit every ore or deposit that can spawn in that rock, with its spawn height range in gold. surface marks ores that also appear in surface soil discs on the ocean floor (tin, copper, gold, silver), and negative numbers are below sea level."}},
+{"@type":"Question","name":"Why is a vein or ore missing from the list?","acceptedAnswer":{"@type":"Answer","text":"Only veins that are actually switched on in this pack are listed — the enabled set is taken from the game’s in_biome/veins.json tags across TFC, Artisanal, Firmalife and tfc_ie_addon, plus HTFC4’s own additions. Dikes, gravel, kaolin clay and geodes are left out (they place plain rock, clay or gems rather than mineable ore veins), and so are ores from unrelated mods. Height ranges from several veins of the same ore in the same rock are merged."}},
+{"@type":"Question","name":"Where do the sprites and recipe data come from?","acceptedAnswer":{"@type":"Answer","text":"Item sprites, material sprites and the forge-step button icons are the actual in-game textures, cut straight out of the TFC / mod jars. Recipe, alloy and vein data was extracted from the pack itself, and every calculation runs locally in your browser."}}
+]}
+</script>
 </head>
 <body>
 <header>
@@ -322,6 +357,7 @@
     <button type="button" class="tab" data-view="anvil">Anvil Table</button>
     <button type="button" class="tab" data-view="alloy">Alloy Calculator</button>
     <button type="button" class="tab" data-view="rocks">Rocks &amp; Ores</button>
+    <button type="button" class="tab" data-view="faq">FAQ</button>
   </nav>
   <div id="anvilctl">
   <div class="controls">
@@ -405,37 +441,6 @@
     <tbody id="tb"></tbody>
   </table>
   <div class="empty" id="empty" hidden>No items match.</div>
-  <div class="foot">
-    <b>How to use:</b> type your world seed in the box above — every row recomputes instantly.
-    Seeds you type are remembered in this browser: click the seed box again to re-pick any earlier
-    one, and press <b>&#9734; Set default</b> to make a seed load automatically the next time you
-    open the page (a fresh browser starts at <code>0</code>).
-    The <b>exact target</b> work value for each recipe is printed in gold under the step count
-    (it appears on the anvil GUI at <code>13 + work</code> px from the left of the progress bar).
-    Press the buttons in the shown order; the last three chips (highlighted gold) are the ones the
-    recipe rules actually inspect.
-    <br><b>Made from</b> lists the materials the recipe accepts &mdash; tags usually allow several
-    interchangeable items. One is drawn (with its chain, drawn left&nbsp;&rarr;&nbsp;right down to
-    the base: ingot, double ingot, double sheet, nugget&hellip; &mdash; anything no anvil recipe
-    produces); click the <b>+N</b> chip next to it to see the remaining options in a menu.
-    Materials that share a display name (for example the aluminium/aluminum spellings) are shown
-    once, keeping the better sprite. The icon on the right is the product.
-    <br><b>Mods:</b> the button next to the search box ticks which of the 38 recipe sources are
-    shown (all on by default = the full HTFC4 pack; your choice is remembered). Where the pack
-    overrides a mod's own recipe file, the pack version is the one used — that is also what
-    happens in-game.
-    <br><b>Favorites:</b> click the star next to a recipe to keep it. Your picks are saved in this
-    browser and reappear after a reload; pick <code>View: favorites only</code> to see just those,
-    or use <b>Clear all favorites</b> to start over.
-    <br><b>Verified:</b> target values were cross-checked against a Java reimplementation of Minecraft's
-    <code>Xoroshiro128PlusPlus</code> + <code>forkPositional().fromHashOf(recipeId).nextInt(74)</code>
-    over 18,104 (seed, recipe) pairs with zero mismatches; every step order was replayed in-game rules
-    and matches TFC's own <code>calculateOptimalStepsToTarget</code> exactly. Because every sequence is
-    the shortest possible one, recipes with <code>apply_forging_bonus</code> come out
-    <b>Perfectly Forged</b> every time.
-    <br>Item sprites, material sprites and the forge-step button icons are the actual in-game textures,
-    cut straight out of the TFC / mod jars.
-  </div>
 </main>
 
 <main id="view-alloy" hidden>
@@ -447,22 +452,6 @@
   <div class="aresult" id="alloyres"></div>
   <div class="alist" id="alloyrows"></div>
   <div class="aout" id="alloyout"></div>
-  <div class="foot" id="alloyfoot">
-    <b>How to use:</b> pick an alloy, then type a whole number of <b>mB</b> into any
-    component's box to <b>lock</b> it (press &#10005; or clear the box to unlock).
-    With nothing locked, each row shows how much of that metal you need for
-    <b>1 ingot (100 mB)</b>. Lock one component and the page solves the mix for you:
-    every other component gets its possible mB range and the total gets a range too.
-    Lock them all and it reports the exact total, the ingot equivalent, and each
-    component's real percentage with a &#10003;/&#10007; against the recipe window.
-    <br>Ranges are exact: every combination inside them satisfies
-    <code>min &middot; total &le; component &le; max &middot; total</code> for all metals at
-    once (the same rule the game checks when you pour the fluids), and no value outside
-    them can. Red means the locks you typed cannot form a valid alloy.
-    <br>Values are millibuckets of fluid &mdash; 100 mB = 1 ingot. The pack's own recipes
-    are used, so where HTFC4 overrides TFC (bismuth bronze, stainless steel, the three
-    andesite alloys) you get the pack numbers.
-  </div>
   <div class="foot" id="chainfoot" hidden>
     <b>Production chains:</b> every step shows the machine, what goes in, what comes out
     and the recipe's parameters &mdash; anvil tier and hit order, temperature, duration,
@@ -482,18 +471,113 @@
   </div>
   <div id="rockgrid"></div>
   <div class="empty" id="rockempty" hidden>No rocks or ores match.</div>
-  <div class="foot">
-    <b>How to read this:</b> each card is one rock type (grouped into the four geology
-    families from TFC's field guide); under it sit every ore or deposit that can spawn
-    in that rock, with its <b>spawn height range</b> in gold. <code>surface</code> marks
-    ores that also appear in surface soil discs on the ocean floor (tin, copper, gold,
-    silver), and negative numbers are below sea level.
-    <br>Only veins that are actually switched on in this pack are listed &mdash; the
-    enabled set is taken from the game's <code>in_biome/veins.json</code> tags across
-    TFC, Artisanal, Firmalife and tfc_ie_addon, plus HTFC4's own additions. Dikes,
-    gravel, kaolin clay and geodes are left out (they place plain rock, clay or gems
-    rather than mineable ore veins), and so are ores from unrelated mods.
-    Height ranges from several veins of the same ore in the same rock are merged.
+</main>
+
+<main id="view-faq" hidden>
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="lede">How each tool on this site works, what its numbers mean, and where the
+    data comes from. Everything runs locally in your browser &mdash; no account, no server,
+    nothing you type is sent anywhere.</p>
+
+    <section>
+      <h3>Home</h3>
+      <h4>What is the TFC Forgery Companion?</h4>
+      <p>One offline page with three tools for TerraFirmaCraft forging: look up any of the
+      774 anvil recipes with its shortest step order and exact target, solve alloy mixes down
+      to the millibucket, or browse every rock type and the ores that spawn in it. Pick a
+      section from the cards on the home page or the tabs at the top.</p>
+      <h4>Do I need an account or an internet connection?</h4>
+      <p>No. The page loads once and then works offline. Your favorites, seeds, mod filters
+      and last-opened tab are stored only in this browser &mdash; clearing site data resets
+      everything back to the defaults.</p>
+    </section>
+
+    <section>
+      <h3>Anvil Table</h3>
+      <h4>How do I use the Anvil Table?</h4>
+      <p>Type your world seed in the box above the table &mdash; every row recomputes
+      instantly. Press the forge buttons in the shown order (left&nbsp;&rarr;&nbsp;right);
+      the last three chips, highlighted gold, are the ones the recipe rules actually inspect.</p>
+      <h4>What does the exact target number mean?</h4>
+      <p>It is the work value the recipe needs, printed in gold under the step count. It
+      appears on the anvil GUI at <code>13 + work</code> px from the left of the progress bar.
+      Because every sequence shown here is the shortest possible one, recipes with
+      <code>apply_forging_bonus</code> come out <b>Perfectly Forged</b> every time.</p>
+      <h4>How does the seed box remember my seeds?</h4>
+      <p>Seeds you type are remembered in this browser: click the seed box again to re-pick
+      any earlier one, and press <b>&#9734; Set default</b> to make a seed load automatically
+      the next time you open the page. A fresh browser starts at <code>0</code>.</p>
+      <h4>What does the &ldquo;Made from&rdquo; column show?</h4>
+      <p>The materials the recipe accepts &mdash; tags usually allow several interchangeable
+      items. One is drawn with its chain (ingot, double ingot, double sheet, nugget&hellip;
+      anything no anvil recipe produces); click the <b>+N</b> chip next to it to see the
+      remaining options. Materials that share a display name (for example the
+      aluminium/aluminum spellings) are shown once, keeping the better sprite. The icon on
+      the right is the product.</p>
+      <h4>What does the Mods button do?</h4>
+      <p>It ticks which of the 38 recipe sources are shown &mdash; all on by default, which
+      is the full HTFC4 pack &mdash; and your choice is remembered. Where the pack overrides
+      a mod&rsquo;s own recipe file, the pack version is the one used; that is also what
+      happens in-game.</p>
+      <h4>How do favorites work?</h4>
+      <p>Click the star next to a recipe to keep it. Your picks are saved in this browser and
+      reappear after a reload; pick <code>View: favorites only</code> to see just those, or use
+      <b>Clear all favorites</b> to start over.</p>
+      <h4>Are the step orders and targets accurate?</h4>
+      <p>Yes. Target values were cross-checked against a Java reimplementation of Minecraft&rsquo;s
+      <code>Xoroshiro128PlusPlus</code> + <code>forkPositional().fromHashOf(recipeId).nextInt(74)</code>
+      over 18,104 (seed, recipe) pairs with zero mismatches, and every step order was replayed
+      under in-game rules, matching TFC&rsquo;s own <code>calculateOptimalStepsToTarget</code>
+      exactly.</p>
+    </section>
+
+    <section>
+      <h3>Alloy Calculator</h3>
+      <h4>How do I use the Alloy Calculator?</h4>
+      <p>Pick an alloy, then type a whole number of <b>mB</b> into any component&rsquo;s box
+      to <b>lock</b> it (press &#10005; or clear the box to unlock). With nothing locked, each
+      row shows how much of that metal you need for <b>1 ingot (100 mB)</b>. Lock one
+      component and the page solves the mix for you: every other component gets its possible
+      mB range and the total gets a range too. Lock them all and it reports the exact total,
+      the ingot equivalent, and each component&rsquo;s real percentage with a
+      &#10003;/&#10007; against the recipe window.</p>
+      <h4>What do the mB ranges mean?</h4>
+      <p>They are exact: every combination inside them satisfies
+      <code>min &middot; total &le; component &le; max &middot; total</code> for all metals at
+      once &mdash; the same rule the game checks when you pour the fluids &mdash; and no value
+      outside them can. Red means the locks you typed cannot form a valid alloy.</p>
+      <h4>What units are used?</h4>
+      <p>Millibuckets of fluid; 100&nbsp;mB = 1 ingot.</p>
+      <h4>Why do some numbers differ from vanilla TFC?</h4>
+      <p>The pack&rsquo;s own recipes are used, so where HTFC4 overrides TFC (bismuth bronze,
+      stainless steel, the three andesite alloys) you get the pack numbers.</p>
+    </section>
+
+    <section>
+      <h3>Rocks &amp; Ores</h3>
+      <h4>How do I read the Rocks &amp; Ores page?</h4>
+      <p>Each card is one rock type, grouped into the four geology families from TFC&rsquo;s
+      field guide; under it sit every ore or deposit that can spawn in that rock, with its
+      <b>spawn height range</b> in gold. <code>surface</code> marks ores that also appear in
+      surface soil discs on the ocean floor (tin, copper, gold, silver), and negative numbers
+      are below sea level.</p>
+      <h4>Why is a vein or ore missing from the list?</h4>
+      <p>Only veins that are actually switched on in this pack are listed &mdash; the enabled
+      set is taken from the game&rsquo;s <code>in_biome/veins.json</code> tags across TFC,
+      Artisanal, Firmalife and tfc_ie_addon, plus HTFC4&rsquo;s own additions. Dikes, gravel,
+      kaolin clay and geodes are left out (they place plain rock, clay or gems rather than
+      mineable ore veins), and so are ores from unrelated mods. Height ranges from several
+      veins of the same ore in the same rock are merged.</p>
+    </section>
+
+    <section>
+      <h3>Data &amp; artwork</h3>
+      <h4>Where do the sprites and recipe data come from?</h4>
+      <p>Item sprites, material sprites and the forge-step button icons are the actual
+      in-game textures, cut straight out of the TFC / mod jars. Recipe, alloy and vein data
+      was extracted from the pack itself, and every calculation runs locally in your browser.</p>
+    </section>
   </div>
 </main>
 <script>
@@ -1030,7 +1114,7 @@ tb.addEventListener("click", e => {
 
 /* ================= view tabs ================= */
 const TAB_KEY = "tfc_anvil_tab";
-const VIEWS = ["home", "anvil", "alloy", "rocks"];
+const VIEWS = ["home", "anvil", "alloy", "rocks", "faq"];
 let curView = "home";
 try { const t = localStorage.getItem(TAB_KEY); if (t && VIEWS.includes(t)) curView = t; } catch (e) {}
 function paintHome(){
@@ -1046,6 +1130,7 @@ function setView(v, save){
   document.getElementById("view-anvil").hidden = v !== "anvil";
   document.getElementById("view-alloy").hidden  = v !== "alloy";
   document.getElementById("view-rocks").hidden  = v !== "rocks";
+  document.getElementById("view-faq").hidden    = v !== "faq";
   document.getElementById("anvilctl").hidden    = v !== "anvil";
   for (const b of document.querySelectorAll(".tab"))
     b.setAttribute("aria-current", b.dataset.view === v ? "page" : "false");
@@ -1341,7 +1426,6 @@ function updateAlloyOut(){
 
 function renderAlloy(){
   if (isChainId(alloyState.id)){ renderChain(); return; }
-  document.getElementById("alloyfoot").hidden = false;
   document.getElementById("chainfoot").hidden = true;
   alloyRowsEl.className = "alist";
   const a = curAlloy();
@@ -1384,7 +1468,6 @@ function renderAlloy(){
 
 function renderChain(){
   const c = CH.chains.find(x => x.id === alloyState.id) || CH.chains[0];
-  document.getElementById("alloyfoot").hidden = true;
   document.getElementById("chainfoot").hidden = false;
   alloyVarEl.hidden = true;
   alloyVarEl.innerHTML = "";
