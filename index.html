@@ -341,6 +341,9 @@
   }
   .faq code{background:#171c24;padding:1px 5px;border-radius:4px;color:#cfd9e6;font-size:12.5px}
   .faq b{color:#e8eef6}
+  .faq .packs10{margin:8px 0 4px;padding-left:20px}
+  .faq .packs10 li{margin:0 0 5px;padding-left:2px}
+  .faq .packs10 li::marker{color:var(--accent);font-weight:700}
 
   /* right-hand gutter reserved for future ads */
   @media (min-width:1400px){
@@ -403,6 +406,8 @@
 {"@type":"Question","name":"What does the “Made from” column show?","acceptedAnswer":{"@type":"Answer","text":"The materials the recipe accepts — tags usually allow several interchangeable items. One is drawn with its chain (ingot, double ingot, double sheet, nugget… anything no anvil recipe produces); click the +N chip next to it to see the remaining options. Materials that share a display name (for example the aluminium/aluminum spellings) are shown once, keeping the better sprite. The icon on the right is the product."}},
 {"@type":"Question","name":"What does the Mods button do?","acceptedAnswer":{"@type":"Answer","text":"It opens a two-row filter: a modpack preset on top (HTFC4, Vanilla TFC, Create stack, IE stack) and the 38 recipe sources below. Picking a pack auto-selects its mods; ticking any mod by yourself clears the pack to Custom; choosing another pack replaces the previous one. All sources are on by default (the full HTFC4 pack) and your choice is remembered. Where the pack overrides a mod’s own recipe file, the pack version is the one used; that is also what happens in-game."}},
 {"@type":"Question","name":"How do favorites work?","acceptedAnswer":{"@type":"Answer","text":"Click the star next to a recipe to keep it. Your picks are saved in this browser and reappear after a reload; pick View: favorites only to see just those, or use Clear all favorites to start over."}},
+{"@type":"Question","name":"How do anvil recipes change in big modpacks?","acceptedAnswer":{"@type":"Answer","text":"The forging mechanics never change: the same step rules apply everywhere, and the target is always hash(seed, recipeId), so the solver on this site works in every pack. What packs change is which recipes exist and what they are called. Datapacks and KubeJS can add, remove or rename recipes (a renamed recipe gets a new target), swap accepted materials, and retune alloy ranges. Vanilla-TFC packs such as Essential TFC, TerraFirmaCraft Reloaded, TFC Experience and TerraFirmaAdventure keep the vanilla anvil table, so the 280 vanilla rows here apply on 1.20.1. HardRock TF4 is fully covered — all 774 rows come from that pack. HardRock TF3, ATFC Classic, TerraFirmaGreg-Modern and TerraFirma Rebirth 2 each rewrite large parts of the table through their own datapacks or KubeJS and are not scraped here; GregTech packs also route mid- and late-game metals through GregTech machines instead of the anvil. Old packs on 1.7.10, such as Terra Firma Rescue, use a different TFC generation entirely."}},
+{"@type":"Question","name":"What are the top 10 most downloaded TFC modpacks?","acceptedAnswer":{"@type":"Answer","text":"Ranked by CurseForge downloads in late 2026, with how each one relates to the recipes on this site: 1. TerraFirmaGreg-Modern — about 1.8M — TFC fused with GregTech, KubeJS recipe retune, not covered here. 2. HardRock TerraFirmaCraft 3 — about 830K — predecessor of HTFC4 with thousands of new recipes, not covered here. 3. TerraFirmaCraft Reloaded — about 387K — mostly vanilla TFC, so the vanilla rows apply. 4. HardRock TerraFirmaCraft 4 — about 227K — the pack this site's data is scraped from, fully covered. 5. Auto-TerraFirmaCraft Classic (ATFC) — about 179K — TFC plus Create with 1000+ KubeJS recipes, not covered here. 6. TerraFirma Rebirth 2 — about 140K — KubeJS total conversion with recipe overhauls, not covered here. 7. TerraFirmaCraft Experience — about 96K — TFC plus Immersive Engineering, mostly the vanilla anvil table. 8. Terra Firma Rescue — about 84K — 1.7.10 with GregTech 6, a different TFC generation entirely. 9. TerraFirmaAdventure — about 64K — TFC plus Create adventure pack, vanilla rows mostly apply. 10. Essential TerraFirmaCraft — about 19K — beginner QoL pack with the vanilla anvil table. Download counts drift over time; treat them as approximate."}},
 {"@type":"Question","name":"Are the step orders and targets accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Target values were cross-checked against a Java reimplementation of Minecraft’s Xoroshiro128PlusPlus + forkPositional().fromHashOf(recipeId).nextInt(74) over 18,104 (seed, recipe) pairs with zero mismatches, and every step order was replayed under in-game rules, matching TFC’s own calculateOptimalStepsToTarget exactly."}},
 {"@type":"Question","name":"How do I use the Alloy Calculator?","acceptedAnswer":{"@type":"Answer","text":"Pick an alloy, then type a whole number of mB into any component’s box to lock it (press ✕ or clear the box to unlock). With nothing locked, each row shows how much of that metal you need for 1 ingot (100 mB). Lock one component and the page solves the mix for you: every other component gets its possible mB range and the total gets a range too. Lock them all and it reports the exact total, the ingot equivalent, and each component’s real percentage with a ✓/✗ against the recipe window."}},
 {"@type":"Question","name":"What do the mB ranges mean?","acceptedAnswer":{"@type":"Answer","text":"They are exact: every combination inside them satisfies min · total ≤ component ≤ max · total for all metals at once — the same rule the game checks when you pour the fluids — and no value outside them can. Red means the locks you typed cannot form a valid alloy."}},
@@ -616,6 +621,53 @@
       over 18,104 (seed, recipe) pairs with zero mismatches, and every step order was replayed
       under in-game rules, matching TFC&rsquo;s own <code>calculateOptimalStepsToTarget</code>
       exactly.</div>
+      </details>
+    </section>
+
+    <section>
+      <h3>Modpacks</h3>
+      <details class="qa" name="faq">
+        <summary>How do anvil recipes change in big modpacks?</summary>
+        <div class="ans">The forging mechanics never change: the same step rules apply everywhere, and the
+      target is always <code>hash(seed, recipeId)</code>, so the solver on this site works in
+      every pack. What packs change is <b>which recipes exist and what they are called</b>.
+      Datapacks and KubeJS can add, remove or rename recipes (a renamed recipe gets a new
+      target), swap accepted materials, and retune alloy ranges. Vanilla-TFC packs such as
+      Essential TFC, TerraFirmaCraft Reloaded, TFC Experience and TerraFirmaAdventure keep the
+      vanilla anvil table, so the 280 vanilla rows here apply on 1.20.1. <b>HardRock TF4 is
+      fully covered</b> &mdash; all 774 rows come from that pack. HardRock TF3, ATFC Classic,
+      TerraFirmaGreg-Modern and TerraFirma Rebirth 2 each rewrite large parts of the table
+      through their own datapacks or KubeJS and are not scraped here; GregTech packs also route
+      mid- and late-game metals through GregTech machines instead of the anvil. Old packs on
+      1.7.10, such as Terra Firma Rescue, use a different TFC generation entirely.</div>
+      </details>
+      <details class="qa" name="faq">
+        <summary>What are the top 10 most downloaded TFC modpacks?</summary>
+        <div class="ans">Ranked by CurseForge downloads in late 2026, with how each one relates to the
+      recipes on this site:
+      <ol class="packs10">
+        <li><b>TerraFirmaGreg-Modern</b> &mdash; ~1.8M &mdash; TFC fused with GregTech,
+          KubeJS recipe retune, <b>not covered</b> here.</li>
+        <li><b>HardRock TerraFirmaCraft 3</b> &mdash; ~830K &mdash; predecessor of HTFC4 with
+          thousands of new recipes, <b>not covered</b> here.</li>
+        <li><b>TerraFirmaCraft Reloaded</b> &mdash; ~387K &mdash; mostly vanilla TFC, so the
+          vanilla rows apply.</li>
+        <li><b>HardRock TerraFirmaCraft 4</b> &mdash; ~227K &mdash; the pack this site&rsquo;s
+          data is scraped from, <b>fully covered</b>.</li>
+        <li><b>Auto-TerraFirmaCraft Classic (ATFC)</b> &mdash; ~179K &mdash; TFC plus Create
+          with 1000+ KubeJS recipes, <b>not covered</b> here.</li>
+        <li><b>TerraFirma Rebirth 2</b> &mdash; ~140K &mdash; KubeJS total conversion with
+          recipe overhauls, <b>not covered</b> here.</li>
+        <li><b>TerraFirmaCraft Experience</b> &mdash; ~96K &mdash; TFC plus Immersive
+          Engineering, mostly the vanilla anvil table.</li>
+        <li><b>Terra Firma Rescue</b> &mdash; ~84K &mdash; 1.7.10 with GregTech 6, a different
+          TFC generation entirely.</li>
+        <li><b>TerraFirmaAdventure</b> &mdash; ~64K &mdash; TFC plus Create adventure pack,
+          vanilla rows mostly apply.</li>
+        <li><b>Essential TerraFirmaCraft</b> &mdash; ~19K &mdash; beginner QoL pack with the
+          vanilla anvil table.</li>
+      </ol>
+      Download counts drift over time; treat them as approximate.</div>
       </details>
     </section>
 
