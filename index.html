@@ -152,21 +152,37 @@
   .foot{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.7}
   .foot code{background:var(--panel);padding:1px 5px;border-radius:4px;color:#cfd9e6}
 
-  /* mod filter dropdown */
+  /* mod filter dropdown: pack presets + source list */
   .mods{position:relative}
   #modsbtn b{color:var(--accent2);font-weight:600}
-  .modspanel{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:330px;
+  .modspanel{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:350px;
     max-height:65vh;overflow:auto;background:var(--panel);border:1px solid var(--border);
     border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   .modspanel[hidden]{display:none}
-  .modp-actions{display:flex;gap:6px;padding:2px 4px 8px;border-bottom:1px solid var(--border);
-    margin-bottom:6px}
+  .modp-packs{display:flex;flex-wrap:wrap;gap:5px;padding:2px 2px 8px;
+    border-bottom:1px solid var(--border);margin-bottom:6px}
+  .modp-packs label{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;
+    border:1px solid var(--border);border-radius:999px;font-size:12px;line-height:1.2;
+    cursor:pointer;white-space:nowrap;color:var(--muted);background:var(--panel2)}
+  .modp-packs label:hover{border-color:var(--accent);color:var(--fg)}
+  .modp-packs label:has(input:checked){border-color:var(--accent);color:var(--accent);
+    background:#1c2a3a;font-weight:600}
+  .modp-packs input{accent-color:var(--accent2);margin:0;width:12px;height:12px}
+  .modp-custom{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
+    font-size:12px;line-height:1.2;border:1px dashed var(--border);color:var(--muted)}
+  .modp-actions{display:flex;gap:6px;align-items:center;padding:2px 4px 8px;
+    border-bottom:1px solid var(--border);margin-bottom:6px}
+  .modp-actions .hint{margin-left:auto;color:var(--muted);font-size:11px;text-align:right}
   .modp-list label{display:flex;align-items:center;gap:8px;padding:5px 6px;
     border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap}
   .modp-list label:hover{background:var(--panel2)}
   .modp-list input{accent-color:var(--accent2);margin:0}
   .modp-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .modp-list .cnt{color:var(--muted);font:600 11px/1 ui-monospace,Menlo,monospace}
+  @media (max-width:1100px){
+    .modspanel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;
+      max-height:min(70vh,540px)}
+  }
 
   /* ---------- alloy calculator ---------- */
   .alloybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -369,7 +385,7 @@
     .alist{max-width:100%}
   }
 </style>
-<meta name="description" content="Interactive TerraFirmaCraft anvil forgery table: 774 recipes with optimal step order, exact work targets, and world-seed-based calculations. Covers 38 HTFC4 mods.">
+<meta name="description" content="Interactive TerraFirmaCraft anvil forgery table: 774 recipes with optimal step order, exact work targets, and world-seed-based calculations. Filter by modpack preset or 38 recipe sources.">
 <link rel="canonical" href="https://niborbinko.github.io/tfcanvil/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TFC Anvil Forgery Table — TerraFirmaCraft Recipe Guide">
@@ -385,7 +401,7 @@
 {"@type":"Question","name":"What does the exact target number mean?","acceptedAnswer":{"@type":"Answer","text":"It is the work value the recipe needs, printed in gold under the step count. It appears on the anvil GUI at 13 + work px from the left of the progress bar. Because every sequence shown here is the shortest possible one, recipes with apply_forging_bonus come out Perfectly Forged every time."}},
 {"@type":"Question","name":"How does the seed box remember my seeds?","acceptedAnswer":{"@type":"Answer","text":"Seeds you type are remembered in this browser: click the seed box again to re-pick any earlier one, and press Set default to make a seed load automatically the next time you open the page. A fresh browser starts at 0."}},
 {"@type":"Question","name":"What does the “Made from” column show?","acceptedAnswer":{"@type":"Answer","text":"The materials the recipe accepts — tags usually allow several interchangeable items. One is drawn with its chain (ingot, double ingot, double sheet, nugget… anything no anvil recipe produces); click the +N chip next to it to see the remaining options. Materials that share a display name (for example the aluminium/aluminum spellings) are shown once, keeping the better sprite. The icon on the right is the product."}},
-{"@type":"Question","name":"What does the Mods button do?","acceptedAnswer":{"@type":"Answer","text":"It ticks which of the 38 recipe sources are shown — all on by default, which is the full HTFC4 pack — and your choice is remembered. Where the pack overrides a mod’s own recipe file, the pack version is the one used; that is also what happens in-game."}},
+{"@type":"Question","name":"What does the Mods button do?","acceptedAnswer":{"@type":"Answer","text":"It opens a two-row filter: a modpack preset on top (HTFC4, Vanilla TFC, Create stack, IE stack) and the 38 recipe sources below. Picking a pack auto-selects its mods; ticking any mod by yourself clears the pack to Custom; choosing another pack replaces the previous one. All sources are on by default (the full HTFC4 pack) and your choice is remembered. Where the pack overrides a mod’s own recipe file, the pack version is the one used; that is also what happens in-game."}},
 {"@type":"Question","name":"How do favorites work?","acceptedAnswer":{"@type":"Answer","text":"Click the star next to a recipe to keep it. Your picks are saved in this browser and reappear after a reload; pick View: favorites only to see just those, or use Clear all favorites to start over."}},
 {"@type":"Question","name":"Are the step orders and targets accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Target values were cross-checked against a Java reimplementation of Minecraft’s Xoroshiro128PlusPlus + forkPositional().fromHashOf(recipeId).nextInt(74) over 18,104 (seed, recipe) pairs with zero mismatches, and every step order was replayed under in-game rules, matching TFC’s own calculateOptimalStepsToTarget exactly."}},
 {"@type":"Question","name":"How do I use the Alloy Calculator?","acceptedAnswer":{"@type":"Answer","text":"Pick an alloy, then type a whole number of mB into any component’s box to lock it (press ✕ or clear the box to unlock). With nothing locked, each row shows how much of that metal you need for 1 ingot (100 mB). Lock one component and the page solves the mix for you: every other component gets its possible mB range and the total gets a range too. Lock them all and it reports the exact total, the ingot equivalent, and each component’s real percentage with a ✓/✗ against the recipe window."}},
@@ -423,10 +439,11 @@
         Mods <b id="modsn">38</b>/38
       </button>
       <div class="modspanel" id="modspanel" hidden>
+        <div class="modp-packs" id="modspacks" role="radiogroup" aria-label="Modpack presets"></div>
         <div class="modp-actions">
           <button class="btn sm" id="modsall">All</button>
           <button class="btn sm" id="modsnone">None</button>
-          <span class="stat" style="margin-left:0;font-size:11px">HTFC4 defaults: all on</span>
+          <span class="hint">Pack row picks mods below</span>
         </div>
         <div class="modp-list" id="modslist"></div>
       </div>
@@ -579,10 +596,12 @@
       </details>
       <details class="qa" name="faq">
         <summary>What does the Mods button do?</summary>
-        <div class="ans">It ticks which of the 38 recipe sources are shown &mdash; all on by default, which
-      is the full HTFC4 pack &mdash; and your choice is remembered. Where the pack overrides
-      a mod&rsquo;s own recipe file, the pack version is the one used; that is also what
-      happens in-game.</div>
+        <div class="ans">It opens a two-row filter: a modpack preset on top (HTFC4, Vanilla TFC, Create
+      stack, IE stack) and the 38 recipe sources below. Picking a pack auto-selects its mods; ticking
+      any mod by yourself clears the pack to <b>Custom</b>; choosing another pack replaces the
+      previous one. All sources are on by default (the full HTFC4 pack) and your choice is
+      remembered. Where the pack overrides a mod&rsquo;s own recipe file, the pack version is the
+      one used; that is also what happens in-game.</div>
       </details>
       <details class="qa" name="faq">
         <summary>How do favorites work?</summary>

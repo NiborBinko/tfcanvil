@@ -94,7 +94,7 @@ document.getElementById("favyes").addEventListener("click", () => {
   favs.clear(); saveFavs(); warnEl.hidden = true; syncFavUI(); render();
 });
 
-/* ---------- mod filter (38 recipe sources; HTFC4 default = all on) ---------- */
+/* ---------- mod filter: pack presets (row 1) + sources (row 2) ---------- */
 const MOD_KEY = "tfc_anvil_mods";
 const ALL_MODS = DATA.srcs.map(s => s[0]);
 let enabled = new Set(ALL_MODS);
@@ -107,24 +107,64 @@ try {
 } catch (e) { /* file:// or storage disabled */ }
 function saveMods(){ try { localStorage.setItem(MOD_KEY, JSON.stringify([...enabled])); } catch (e) {} }
 
+const PACKS = [
+  { id: "htfc4",   name: "HTFC4",        mods: null },
+  { id: "vanilla", name: "Vanilla TFC",  mods: ["TerraFirmaCraft"] },
+  { id: "create",  name: "Create stack", mods: [
+    "Create", "Create: The Factory Must Grow", "Create: Vintage Improvements",
+    "Create: Steam 'n' Rails", "Create Ore Excavation", "Create Stuff 'N Additions"
+  ]},
+  { id: "ie",      name: "IE stack",     mods: ["Immersive Engineering", "TFC + IE Crossover"] }
+];
+function packSet(p){ return p.mods ? new Set(p.mods) : new Set(ALL_MODS); }
+function packMatches(p){
+  const s = packSet(p);
+  if (s.size !== enabled.size) return false;
+  for (const m of s) if (!enabled.has(m)) return false;
+  return true;
+}
+function currentPack(){ return PACKS.find(packMatches) || null; }
+
 const modsBtn = document.getElementById("modsbtn");
 const modsPanel = document.getElementById("modspanel");
 const modsList = document.getElementById("modslist");
 const modsN = document.getElementById("modsn");
+const packsEl = document.getElementById("modspacks");
+packsEl.innerHTML = PACKS.map(p =>
+  `<label title="${esc(p.name)}: ${p.mods ? p.mods.length + " sources" : "all " + ALL_MODS.length + " sources"}">` +
+  `<input type="radio" name="modpack" value="${esc(p.id)}">` +
+  `<span>${esc(p.name)}</span></label>`).join("") +
+  `<span class="modp-custom" id="modscustom" hidden>Custom</span>`;
 modsList.innerHTML = DATA.srcs.map(([n, c]) =>
   `<label title="${esc(n)}"><input type="checkbox" value="${esc(n)}"${enabled.has(n) ? " checked" : ""}>` +
   `<span class="nm">${esc(n)}</span><span class="cnt">${c}</span></label>`).join("");
-function syncModsUI(){ modsN.textContent = enabled.size; }
+function syncModsUI(){
+  modsN.textContent = enabled.size;
+  const cur = currentPack();
+  for (const r of packsEl.querySelectorAll("input[type=radio]"))
+    r.checked = !!cur && r.value === cur.id;
+  packsEl.querySelector("#modscustom").hidden = !!cur;
+}
+function applyEnabled(next){
+  enabled = new Set(next);
+  for (const cb of modsList.querySelectorAll("input")) cb.checked = enabled.has(cb.value);
+  saveMods(); syncModsUI(); render();
+}
 modsList.addEventListener("change", e => {
   const cb = e.target;
   if (!cb || cb.type !== "checkbox") return;
   if (cb.checked) enabled.add(cb.value); else enabled.delete(cb.value);
   saveMods(); syncModsUI(); render();
 });
+packsEl.addEventListener("change", e => {
+  const r = e.target;
+  if (!r || r.type !== "radio") return;
+  const pack = PACKS.find(p => p.id === r.value);
+  if (!pack) return;
+  applyEnabled(packSet(pack));
+});
 function setAllMods(on){
-  enabled = on ? new Set(ALL_MODS) : new Set();
-  for (const cb of modsList.querySelectorAll("input")) cb.checked = on;
-  saveMods(); syncModsUI(); render();
+  applyEnabled(on ? ALL_MODS : []);
 }
 document.getElementById("modsall").addEventListener("click", () => setAllMods(true));
 document.getElementById("modsnone").addEventListener("click", () => setAllMods(false));
