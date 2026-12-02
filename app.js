@@ -108,7 +108,49 @@ try {
 function saveMods(){ try { localStorage.setItem(MOD_KEY, JSON.stringify([...enabled])); } catch (e) {} }
 
 const PACKS = [
-  { id: "htfc4",   name: "HTFC4",        mods: null },
+  { id: "all",     name: "All packs",    mods: null },
+  { id: "htfc4",   name: "HTFC4",        mods: [
+    "Advanced Chimneys", "Advanced TFC Tech Unofficial", "ButchersDelight",
+    "Chisels & Bits TFC", "Create", "Create Ore Excavation", "Create Stuff 'N Additions",
+    "Create: Steam 'n' Rails", "Create: The Factory Must Grow", "Create: Vintage Improvements",
+    "Farmer's Respite", "Firma: Civilization", "Firmalife", "HardRock Tools & Materials",
+    "HardRock pack (datapack)", "Immersive Aircraft", "Immersive Engineering",
+    "Lithic Coin Mod", "Macaw's Roofs", "Mekanism: Generators",
+    "PneumaticCraft: Repressurized", "Precision Prospecting", "Sacks 'N Such",
+    "Sewing Kit", "Spartan Weaponry TFC", "Spindles TFC", "Supplementaries",
+    "TFC + IE Crossover", "TFC Artisanal", "TFC Cast Iron Grill", "TFC Hot or Not",
+    "TFC Metal Items", "TFC Metal Tools", "TFC More Items", "TFC Muskets",
+    "TFC Water Flasks", "TerraFirmaCraft", "Tree Tap"
+  ]},
+  { id: "tfg",     name: "TFG Modern",   mods: [
+    "ArborFirmaCraft", "Create Deco", "Firma: Civilization", "Firmalife",
+    "Roads and Roofs TFC", "Sacks 'N Such", "TFC Hot or Not", "TFC Scraping Knives",
+    "TFC Water Flasks", "TerraFirmaCraft", "TerraFirmaGreg-Core"
+  ]},
+  { id: "htfc3",   name: "HardRock TF3", mods: [
+    "Advanced Chimneys", "Advanced TFC Tech Unofficial", "ButchersDelight",
+    "Chisels & Bits TFC", "Create", "Create Deco", "Create Ore Excavation",
+    "Create Stuff 'N Additions", "Create: Copycats+", "Create: Steam 'n' Rails",
+    "Create: Steam Powered", "Ex Nihilo: Sequentia", "Farmer's Respite", "Firmalife",
+    "HardRock pack (datapack)", "Immersive Aircraft", "Immersive Engineering",
+    "Macaw's Roofs", "Mekanism: Generators", "Myrtrees", "PneumaticCraft: Repressurized",
+    "Precision Prospecting", "Sewing Kit", "Supplementaries", "TFC + IE Crossover",
+    "TFC Cast Iron Grill", "TFC Water Flasks", "TerraFirmaCraft", "Water Strainer"
+  ]},
+  { id: "tfcr",    name: "TFC Reloaded", mods: [
+    "Firmalife", "Metallum", "Quark", "TFC Cast Iron Grill", "TFC Water Flasks",
+    "TerraFirmaCraft"
+  ]},
+  { id: "tfcr2",   name: "TFC Rebirth 2", mods: [
+    "Advanced TFC Tech Unofficial", "ArborFirmaCraft", "Cuisine TFC", "Farmers TFC",
+    "Firmalife", "Kaleidoscope TFC Cookery", "Precision Prospecting",
+    "Roads and Roofs TFC", "TFC + IE Crossover", "TFC Aeronautics",
+    "TFC Cast Iron Grill", "TFC Super Hammer", "TFC Water Flasks",
+    "TerraFirmaCraft", "TerraFirmaCraft: Glass Workshop", "tfcmusic"
+  ]},
+  { id: "atfc",    name: "ATFC Classic", mods: [
+    "TFC Integration", "TFC Water Flasks", "TerraFirmaCraft"
+  ]},
   { id: "vanilla", name: "Vanilla TFC",  mods: ["TerraFirmaCraft"] },
   { id: "create",  name: "Create stack", mods: [
     "Create", "Create: The Factory Must Grow", "Create: Vintage Improvements",
