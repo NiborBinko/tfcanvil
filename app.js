@@ -494,6 +494,21 @@ function madeFrom(r){
     </div>`;
 }
 
+function dupScore(x){
+  const r = x.r;
+  let s = 0;
+  const rns = r.id.split(":")[0];
+  const pns = r.product ? r.product.split(":")[0] : "";
+  if (r.product && rns === pns) s += 100;
+  if (pns === "tfc" || pns === "minecraft") s += 10;
+  if (rns !== "hardrock") s += 5;
+  return s;
+}
+function dupWinner(a, b){
+  const sa = dupScore(a), sb = dupScore(b);
+  if (sa !== sb) return sa > sb ? a : b;
+  return a.r.id <= b.r.id ? a : b;
+}
 function render(){
   tipHide();
   closeMatMenus();
@@ -511,6 +526,20 @@ function render(){
     if (mode === "favorites" && !favs.has(r.id)) continue;
     const p = planFor(r, seed);
     rows.push({ r, p });
+  }
+  if (mode !== "favorites"){
+    const collapse = (keyFn) => {
+      const by = new Map();
+      for (const item of rows){
+        const k = keyFn(item.r);
+        const prev = by.get(k);
+        by.set(k, prev ? dupWinner(prev, item) : item);
+      }
+      rows.length = 0;
+      for (const v of by.values()) rows.push(v);
+    };
+    collapse(r => (r.product || r.id) + "\u0000" + r.count);
+    collapse(r => r.name.toLowerCase() + "\u0000" + r.count);
   }
   rows.sort((a, b) => {
     if (mode === "target") return a.p.t - b.p.t || a.r.name.localeCompare(b.r.name);
