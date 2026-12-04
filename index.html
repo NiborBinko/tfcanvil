@@ -344,6 +344,13 @@
   .faq .packs10{margin:8px 0 4px;padding-left:20px}
   .faq .packs10 li{margin:0 0 5px;padding-left:2px}
   .faq .packs10 li::marker{color:var(--accent);font-weight:700}
+  .faq .srclist{margin:8px 0 6px;padding-left:20px;column-count:2;column-gap:22px}
+  .faq .srclist li{margin:0 0 4px;padding-left:2px;break-inside:avoid;font-size:13px}
+  .faq .srclist li::marker{color:var(--accent2)}
+  .faq .ans p{margin:0 0 10px}
+  .faq .ans p:last-child{margin-bottom:0}
+  .faq .ans a{color:var(--accent)}
+  @media (max-width:600px){.faq .srclist{column-count:1}}
 
   /* right-hand gutter reserved for future ads */
   @media (min-width:1400px){
@@ -418,6 +425,7 @@
 {"@type":"Question","name":"Where do the sprites and recipe data come from?","acceptedAnswer":{"@type":"Answer","text":"Item sprites, material sprites and the forge-step button icons are the actual in-game textures, cut straight out of the TFC / mod jars. Recipe, alloy and vein data was extracted from HTFC4 and five additional modpacks (TFG Modern, HardRock TF3, TFC Reloaded, TFC Rebirth 2, ATFC Classic), and every calculation runs locally in your browser."}}
 ]}
 </script>
+<link rel="preload" as="image" href="banner-anvil.png" fetchpriority="high">
 <script src="data.js" defer></script>
 <script src="app.js" defer></script>
 </head>
@@ -479,19 +487,19 @@
     Pick a section below to get started.</p>
   </div>
   <div class="homeopts" id="homeopts">
-    <button type="button" class="homeopt" data-view="anvil">
+    <button type="button" class="homeopt" data-view="anvil" style="background-image:url(banner-anvil.png)">
       <h3>Anvil Table</h3>
       <p>All 1872 forge recipes with the optimal step order, exact targets for your world
       seed, favorites, and per-mod filters.</p>
       <span class="go">Open the table</span>
     </button>
-    <button type="button" class="homeopt" data-view="alloy">
+    <button type="button" class="homeopt" data-view="alloy" style="background-image:url(banner-alloy.png)">
       <h3>Alloy Calculator</h3>
       <p>Pick any of the 16 alloys, lock components in mB, and get the exact total and
       per-metal ranges the game will accept.</p>
       <span class="go">Start calculating</span>
     </button>
-    <button type="button" class="homeopt" data-view="rocks">
+    <button type="button" class="homeopt" data-view="rocks" style="background-image:url(banner-rocks.png)">
       <h3>Rocks &amp; Ores</h3>
       <p>20 rocks in four geology families, every ore vein they host, and each vein's
       spawn height range at a glance.</p>
@@ -725,13 +733,120 @@
 
     <section>
       <h3>Data &amp; artwork</h3>
-      <details class="qa" name="faq">
+      <details class="qa" name="faq" open>
         <summary>Where do the sprites and recipe data come from?</summary>
-        <div class="ans">Item sprites, material sprites and the forge-step button icons are the actual
-      in-game textures, cut straight out of the TFC / mod jars. Recipe, alloy and vein data
-      was extracted from HTFC4 and five additional modpacks (TFG Modern, HardRock TF3,
-      TFC Reloaded, TFC Rebirth 2, ATFC Classic), and every calculation runs locally in your
-      browser.</div>
+        <div class="ans">
+          <p>Item sprites, material sprites, forge-step button icons and rock/ore art are the
+          actual in-game textures, cut straight out of the TFC and mod jars. Recipe, alloy and
+          vein data was extracted from HTFC4 and five additional modpacks (TFG Modern,
+          HardRock TF3, TFC Reloaded, TFC Rebirth 2, ATFC Classic). Every calculation runs
+          locally in your browser.</p>
+          <p><b>Texture &amp; art rights</b> stay with Mojang Studios (Minecraft) and with the
+          authors of TerraFirmaCraft and each mod listed below. This is an unofficial fan
+          reference site; it is not endorsed by or associated with Mojang, Microsoft, the TFC
+          team, or any mod author. Art is shown only to identify in-game items and recipes.</p>
+        </div>
+      </details>
+
+      <details class="qa" name="faq">
+        <summary>Which recipe sources are credited?</summary>
+        <div class="ans">
+          <p>All <b>58</b> recipe sources used for the 1872 anvil rows (counts = recipes contributed):</p>
+          <ul class="srclist">
+            <li>Metallum (601)</li>
+            <li>TerraFirmaCraft (575)</li>
+            <li>TFC More Items (213)</li>
+            <li>Precision Prospecting (54)</li>
+            <li>TFC + IE Crossover (47)</li>
+            <li>TFC Artisanal (46)</li>
+            <li>HardRock pack (datapack) (41)</li>
+            <li>Create Deco (27)</li>
+            <li>Spartan Weaponry TFC (21)</li>
+            <li>TFC Hot or Not (19)</li>
+            <li>Roads and Roofs TFC (18)</li>
+            <li>TFC Super Hammer (18)</li>
+            <li>Firmalife (14)</li>
+            <li>TerraFirmaCraft: Glass Workshop (12)</li>
+            <li>Lithic Coin Mod (11)</li>
+            <li>Firma: Civilization (9)</li>
+            <li>Supplementaries (9)</li>
+            <li>TFC Metal Tools (9)</li>
+            <li>TFC Scraping Knives (9)</li>
+            <li>Create (8)</li>
+            <li>Immersive Engineering (8)</li>
+            <li>Sacks &rsquo;N Such (8)</li>
+            <li>Create: The Factory Must Grow (7)</li>
+            <li>Spindles TFC (7)</li>
+            <li>TerraFirmaGreg-Core (7)</li>
+            <li>Create: Steam Powered (6)</li>
+            <li>Create: Vintage Improvements (5)</li>
+            <li>Kaleidoscope TFC Cookery (5)</li>
+            <li>PneumaticCraft: Repressurized (5)</li>
+            <li>TFC Integration (5)</li>
+            <li>Create: Steam &rsquo;n&rsquo; Rails (4)</li>
+            <li>TFC Aeronautics (4)</li>
+            <li>tfcmusic (4)</li>
+            <li>Create: Copycats+ (3)</li>
+            <li>Advanced Chimneys (2)</li>
+            <li>Advanced TFC Tech Unofficial (2)</li>
+            <li>ButchersDelight (2)</li>
+            <li>Chisels &amp; Bits TFC (2)</li>
+            <li>Quark (2)</li>
+            <li>Sewing Kit (2)</li>
+            <li>TFC Cast Iron Grill (2)</li>
+            <li>TFC Muskets (2)</li>
+            <li>TFC Water Flasks (2)</li>
+            <li>ArborFirmaCraft (1)</li>
+            <li>Create Ore Excavation (1)</li>
+            <li>Create Stuff &rsquo;N Additions (1)</li>
+            <li>Cuisine TFC (1)</li>
+            <li>Ex Nihilo: Sequentia (1)</li>
+            <li>Farmer&rsquo;s Respite (1)</li>
+            <li>Farmers TFC (1)</li>
+            <li>HardRock Tools &amp; Materials (1)</li>
+            <li>Immersive Aircraft (1)</li>
+            <li>Macaw&rsquo;s Roofs (1)</li>
+            <li>Mekanism: Generators (1)</li>
+            <li>Myrtrees (1)</li>
+            <li>TFC Metal Items (1)</li>
+            <li>Tree Tap (1)</li>
+            <li>Water Strainer (1)</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa" name="faq">
+        <summary>Which modpacks were scraped for data?</summary>
+        <div class="ans">
+          <p>Recipe / alloy / vein data was taken from these packs (install them from CurseForge
+          or Modrinth to play them):</p>
+          <ul class="srclist">
+            <li><b>HardRock TerraFirmaCraft 4 (HTFC4)</b> &mdash; primary full recipe set</li>
+            <li><b>TerraFirmaGreg-Modern (TFG Modern)</b></li>
+            <li><b>HardRock TerraFirmaCraft 3</b></li>
+            <li><b>TerraFirmaCraft Reloaded</b></li>
+            <li><b>TerraFirma Rebirth 2</b></li>
+            <li><b>Auto-TerraFirmaCraft Classic (ATFC)</b></li>
+          </ul>
+          <p>Mods whose recipes appear under those packs (and vanilla TFC) are credited in the
+          recipe-source list above. Official pages: TerraFirmaCraft on
+          <a href="https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft" rel="noopener noreferrer" target="_blank">CurseForge</a>
+          and <a href="https://modrinth.com/mod/terrafirmacraft" rel="noopener noreferrer" target="_blank">Modrinth</a>.</p>
+        </div>
+      </details>
+
+      <details class="qa" name="faq">
+        <summary>Who owns the icons and banners?</summary>
+        <div class="ans">
+          <p><b>Game item / step / rock icons:</b> original textures from Minecraft (Mojang
+          Studios) and from TerraFirmaCraft and the other mods listed under recipe sources.
+          Used here only as identifiers for recipes and materials on an unofficial fan page.</p>
+          <p><b>Home card banners:</b> stylized compositions built around Minecraft/TFC-style
+          pixel art (anvil, ingot, gold). Same rights holders as above; not official promo art.</p>
+          <p><b>This site&rsquo;s layout, text and calculators:</b> original to the site. If you
+          are a rights holder and want a credit line corrected or an asset removed, open an
+          issue on the project repo and it will be updated.</p>
+        </div>
       </details>
     </section>
   </div>

@@ -556,7 +556,7 @@ function render(){
       const cls = i >= steps.length - 3 ? "st fin"
                 : (DELTAS[s] < 0 ? "st neg" : "st pos");
       return `<span class="${cls}" title="${esc(DATA.stepFull[s])} (${DELTAS[s] > 0 ? "+" : ""}${DELTAS[s]})">` +
-             `<img class="sic" src="${DATA.stepIcons[s]}" alt="">` +
+             `<img class="sic" src="${DATA.stepIcons[s]}" alt="" loading="lazy">` +
              `<span class="slb">${esc(DATA.stepAbbr[s])}</span></span>`;
     }).join('<span class="arrow">›</span>');
     const on = favs.has(r.id);
@@ -644,12 +644,7 @@ const TAB_KEY = "tfc_anvil_tab";
 const VIEWS = ["home", "anvil", "alloy", "rocks", "faq"];
 let curView = "home";
 try { const t = localStorage.getItem(TAB_KEY); if (t && VIEWS.includes(t)) curView = t; } catch (e) {}
-function paintHome(){
-  for (const el of document.querySelectorAll(".homeopt")){
-    const img = DATA.banners && DATA.banners[el.dataset.view];
-    el.style.backgroundImage = img ? "url(" + img + ")" : "";
-  }
-}
+function paintHome(){ /* banners set in HTML; no DATA dependency */ }
 function setView(v, save){
   if (!VIEWS.includes(v)) v = "home";
   curView = v;
@@ -960,7 +955,7 @@ function renderAlloy(){
   if (!alloyState.locks || alloyState.locks.length !== contents.length) resetLocks();
 
   alloyResEl.innerHTML =
-    (a.i ? `<img src="${a.i}" alt="">` : "") +
+    (a.i ? `<img src="${a.i}" alt="" loading="lazy">` : "") +
     `<span>${esc(a.n)}</span>` +
     `<small>${esc(a.id)}${a.variants ? " · " + esc(a.variants[alloyState.variant].label) + " variant" : ""} · 100 mB per ingot</small>`;
 
@@ -976,7 +971,7 @@ function renderAlloy(){
   alloyRowsEl.innerHTML = contents.map((c, i) => {
     const lock = alloyState.locks[i];
     return `<div class="arow${lock != null ? " locked" : ""}">
-      <img class="aic" src="${c.i}" alt="">
+      <img class="aic" src="${c.i}" alt="" loading="lazy">
       <div class="amet"><div class="anm">${esc(c.n)}</div>
         <div class="awin">${c.min * 100} – ${c.max * 100} % window · ${esc(c.m)}</div></div>
       <div class="lockbox">
@@ -1000,13 +995,13 @@ function renderChain(){
   alloyVarEl.innerHTML = "";
 
   alloyResEl.innerHTML =
-    `<img src="${CH.ic[c.ic]}" alt="">` +
+    `<img src="${CH.ic[c.ic]}" alt="" loading="lazy">` +
     `<span>${esc(c.n)}</span>` +
     `<small>${esc(c.item)} · production chain</small>`;
 
   const chip = ch =>
     `<span class="cchip" title="${esc(ch.ic)}">` +
-      `<img src="${CH.ic[ch.ic]}" alt="">` +
+      `<img src="${CH.ic[ch.ic]}" alt="" loading="lazy">` +
       `<span>${esc(ch.n)}</span>` +
       (ch.q ? `<span class="q">${esc(ch.q)}</span>` : "") +
     `</span>`;
@@ -1016,7 +1011,7 @@ function renderChain(){
     const h = [];
     h.push(`<div class="chead">` +
       `<span class="cnum">${i + 1}</span>` +
-      `<img class="cmi" src="${CH.ic[s.mi]}" alt="">` +
+      `<img class="cmi" src="${CH.ic[s.mi]}" alt="" loading="lazy">` +
       `<span class="cm">${esc(s.m)}</span>` +
       (s.t ? `<span class="ct">${esc(s.t)}</span>` : "") +
       (s.pack ? `<span class="badge pack">PACK</span>` : "") +
@@ -1088,7 +1083,7 @@ function renderRocks(){
           const h = (surf ? `<span class="sf">surface</span> · ` : "") +
             ranges.map(([x, y]) => x + " – " + y).join(", ");
           rows.push(`<div class="orow"><div class="top">` +
-            (min.i ? `<img src="${min.i}" alt="">` : "") +
+            (min.i ? `<img src="${min.i}" alt="" loading="lazy">` : "") +
             `<span class="onm">${esc(min.n)}</span></div>` +
             `<div class="oh">${h}</div></div>`);
         }
@@ -1097,7 +1092,7 @@ function renderRocks(){
       shownRocks++; shownPairs += rows.length;
       cards.push(`<section class="rock">` +
         `<header class="rockhead">` +
-        (rock.i ? `<img src="${rock.i}" alt="">` : "") +
+        (rock.i ? `<img src="${rock.i}" alt="" loading="lazy">` : "") +
         `<span class="rn">${esc(rock.n)}</span>` +
         `<span class="rc">${rows.length}</span></header>` +
         rows.join("") + `</section>`);
