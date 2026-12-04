@@ -314,7 +314,7 @@
   }
 
   /* ---------- faq ---------- */
-  .faq{max-width:820px}
+  .faq{max-width:none}
   .faq h2{margin:4px 0 8px;font-size:23px;letter-spacing:.2px}
   .faq .lede{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.65}
   .faq section{background:var(--panel);border:1px solid var(--border);border-radius:10px;
@@ -356,7 +356,33 @@
   @media (min-width:1400px){
     header{padding-right:318px}
     main{padding-right:318px}
-    body>#ad-banner{display:none} /* desktop uses the rail instead */
+    /* home: no right rail — full width, banner sits under the 3 cards */
+    body.view-home header,
+    body.view-home main{padding-right:18px}
+    /* alloy: ad lives beside content (flex), not in the fixed rail gutter */
+    body.view-alloy #view-alloy{padding-right:16px}
+  }
+  /* home banner under cards — always visible on home */
+  #ad-home{display:block;max-width:728px;min-height:90px;margin:16px auto 8px}
+  @media (max-width:760px){#ad-home{min-height:100px;margin:12px 0}}
+  /* alloy layout: content + side ad; ad is natural height beside recipes, not full-page */
+  #view-alloy.alloy-layout:not([hidden]){
+    display:flex;align-items:flex-start;gap:18px;padding-right:0
+  }
+  #view-alloy.alloy-layout .alloy-body{flex:1;min-width:0}
+  #view-alloy.alloy-layout .ad-side{
+    flex:0 0 300px;width:300px;align-self:flex-start
+  }
+  #view-alloy.alloy-layout .ad-side .ad-slot{width:300px;min-height:250px;margin-bottom:0}
+  @media (max-width:1100px){
+    #view-alloy.alloy-layout:not([hidden]){
+      display:flex;flex-direction:column;gap:0
+    }
+    #view-alloy.alloy-layout .ad-side{
+      position:static;width:auto;flex:none;
+      margin:0 0 14px;order:-1
+    }
+    #view-alloy.alloy-layout .ad-side .ad-slot{width:100%;max-width:728px;margin:0 auto 12px}
   }
   .site-footer{
     border-top:1px solid var(--border);margin-top:2.5rem;padding:18px 18px 2.5rem;
@@ -522,6 +548,8 @@
       <span class="go">Browse rocks</span>
     </button>
   </div>
+  <!-- Home only: banner ad just below the 3 cards (no right rail on home) -->
+  <div id="ad-home" class="ad-slot" data-ad-slot data-ad-slot-id="" data-ad-width="728" data-ad-height="90" data-ad-label="Banner ad" data-ad-format="horizontal"></div>
 </main>
 <main id="view-anvil">
   <table>
@@ -540,6 +568,7 @@
 </main>
 
 <main id="view-alloy" hidden>
+  <div class="alloy-body">
   <div class="alloybar">
     <span class="lb">Alloy</span>
     <select id="alloysel" aria-label="Alloy"></select>
@@ -558,6 +587,11 @@
     routes, not crucible alloys &mdash; the crucible list above still holds the pourable
     recipes.
   </div>
+  </div>
+  <!-- Alloy side ad: sticky within this main only — ends with the recipes, not the page -->
+  <aside class="ad-side" id="ad-alloy-side" aria-label="Advertisement">
+    <div class="ad-slot" data-ad-slot data-ad-slot-id="" data-ad-width="300" data-ad-height="250" data-ad-label="Sidebar ad" data-ad-format="rectangle"></div>
+  </aside>
 </main>
 
 <main id="view-rocks" hidden>
@@ -867,9 +901,6 @@
     </section>
   </div>
 </main>
-
-<!-- In-content banner (mobile + tablet; desktop shows rail above) -->
-<div id="ad-banner" class="ad-slot" data-ad-slot data-ad-slot-id="" data-ad-width="728" data-ad-height="90" data-ad-label="Banner ad" data-ad-format="horizontal" hidden></div>
 
 <footer class="site-footer">
   <nav aria-label="Site">

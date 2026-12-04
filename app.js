@@ -654,6 +654,10 @@ function setView(v, save){
   document.getElementById("view-rocks").hidden  = v !== "rocks";
   document.getElementById("view-faq").hidden    = v !== "faq";
   document.getElementById("anvilctl").hidden    = v !== "anvil";
+  document.body.classList.remove("view-home","view-anvil","view-alloy","view-rocks","view-faq");
+  document.body.classList.add("view-" + v);
+  const alloyMain = document.getElementById("view-alloy");
+  if (alloyMain) alloyMain.classList.toggle("alloy-layout", v === "alloy");
   for (const b of document.querySelectorAll(".tab"))
     b.setAttribute("aria-current", b.dataset.view === v ? "page" : "false");
   if (save){ try { localStorage.setItem(TAB_KEY, v); } catch (e) {} }
