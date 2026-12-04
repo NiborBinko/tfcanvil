@@ -1,99 +1,104 @@
 /* TFC Anvil — ad slots
  *
- * TEST MODE (default): ADSENSE_CLIENT is "" → grey layout placeholders only.
- *   Local:  python3 -m http.server 8080   → http://localhost:8080/
- *   No ads load; you only check spacing/layout.
+ * AdSense client is set; <head> already loads adsbygoogle.js.
+ * Slots with data-ad-slot-id="" stay as grey placeholders until you
+ * create ad units in AdSense and paste their slot IDs into index.html.
  *
- * LIVE MODE: after AdSense approval, set client below and reload:
- *   const ADSENSE_CLIENT = "ca-pub-XXXXXXXXXXXXXXXX";
- *   Then paste your ad unit codes in index.html (data-ad-slot attributes).
- *
- * Until Google approves the site, leave ADSENSE_CLIENT empty so visitors
- * never see a broken/empty ad frame.
+ * After approval:
+ *   1. AdSense → Anzeigen → By ad unit → create units
+ *   2. Put each unit's slot number in data-ad-slot-id="..." on index.html
+ *   3. Push — placeholders for those slots turn into real ads.
  */
 (function () {
   "use strict";
 
   // ===== CONFIG =====
-  const ADSENSE_CLIENT = ""; // e.g. "ca-pub-1234567890123456" — leave "" until approved
-  const ADSENSE_LOADED_KEY = "adsense-script-loaded";
+  const ADSENSE_CLIENT = "ca-pub-9952701028906184";
 
   const slots = () => document.querySelectorAll("[data-ad-slot]");
 
-  function showPlaceholders() {
-    slots().forEach((el) => {
-      el.classList.add("ad-slot", "ad-slot--placeholder");
-      if (!el.dataset.adPlaceholderDone) {
-        const w = el.getAttribute("data-ad-width") || "300";
-        const h = el.getAttribute("data-ad-height") || "250";
-        const label = el.getAttribute("data-ad-label") || "Ad";
-        el.innerHTML =
-          '<span class="ad-slot__ph">' +
-          label +
-          "<br>" +
-          w +
-          "×" +
-          h +
-          "</span>";
-        el.dataset.adPlaceholderDone = "1";
-      }
-      el.hidden = false;
-    });
+  function fillPlaceholder(el) {
+    el.classList.add("ad-slot", "ad-slot--placeholder");
+    if (!el.dataset.adPlaceholderDone) {
+      const w = el.getAttribute("data-ad-width") || "300";
+      const h = el.getAttribute("data-ad-height") || "250";
+      const label = el.getAttribute("data-ad-label") || "Ad";
+      el.innerHTML =
+        '<span class="ad-slot__ph">' + label + "<br>" + w + "×" + h + "</span>";
+      el.dataset.adPlaceholderDone = "1";
+    }
+    el.hidden = false;
+  }
+
+  function showAllPlaceholders() {
+    slots().forEach(fillPlaceholder);
     document.documentElement.classList.add("ads-test-mode");
   }
 
-  function loadRealAds() {
-    if (!ADSENSE_CLIENT || ADSENSE_CLIENT.indexOf("ca-pub-") !== 0) {
-      showPlaceholders();
+  function ensureAdsenseScript() {
+    if (window.__adsenseHeadPresent) return;
+    const existing = document.querySelector(
+      'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+    );
+    if (existing) {
+      window.__adsenseHeadPresent = true;
       return;
     }
+    if (window.__adsenseInjected) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+      encodeURIComponent(ADSENSE_CLIENT);
+    document.head.appendChild(s);
+    window.__adsenseInjected = true;
+  }
 
-    // Inject AdSense library once
-    if (!window.__adsbygoogleLoaded) {
-      const s = document.createElement("script");
-      s.async = true;
-      s.crossOrigin = "anonymous";
-      s.src =
-        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-        encodeURIComponent(ADSENSE_CLIENT);
-      s.onerror = () => showPlaceholders();
-      document.head.appendChild(s);
-      window.__adsbygoogleLoaded = true;
+  function mountRealAd(el, slotId) {
+    el.classList.add("ad-slot");
+    el.classList.remove("ad-slot--placeholder");
+    el.innerHTML = "";
+    const ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.dataset.adClient = ADSENSE_CLIENT;
+    ins.dataset.adSlot = slotId;
+    ins.dataset.adFormat = el.getAttribute("data-ad-format") || "auto";
+    ins.dataset.fullWidthResponsive =
+      el.getAttribute("data-ad-responsive") || "true";
+    el.appendChild(ins);
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (e) {
+      /* blocked or not approved yet */
     }
-
-    slots().forEach((el) => {
-      const slot = el.getAttribute("data-ad-slot-id") || "";
-      if (!slot) {
-        showPlaceholders();
-        return;
-      }
-      el.classList.add("ad-slot");
-      el.classList.remove("ad-slot--placeholder");
-      el.innerHTML = "";
-      const ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.dataset.adClient = ADSENSE_CLIENT;
-      ins.dataset.adSlot = slot;
-      ins.dataset.adFormat = el.getAttribute("data-ad-format") || "auto";
-      ins.dataset.fullWidthResponsive =
-        el.getAttribute("data-ad-responsive") || "true";
-      el.appendChild(ins);
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (e) {
-        /* ad blocker or not yet approved — leave slot empty */
-      }
-      el.hidden = false;
-    });
-    document.documentElement.classList.add("ads-live-mode");
+    el.hidden = false;
   }
 
   function init() {
-    // Only run on pages that declare ad slots
     if (!document.querySelector("[data-ad-slot]")) return;
-    if (ADSENSE_CLIENT) loadRealAds();
-    else showPlaceholders();
+    if (!ADSENSE_CLIENT || ADSENSE_CLIENT.indexOf("ca-pub-") !== 0) {
+      showAllPlaceholders();
+      return;
+    }
+
+    ensureAdsenseScript();
+
+    let anyLive = false;
+    slots().forEach((el) => {
+      const slotId = (el.getAttribute("data-ad-slot-id") || "").trim();
+      if (slotId) {
+        anyLive = true;
+        mountRealAd(el, slotId);
+      } else {
+        fillPlaceholder(el);
+      }
+    });
+
+    document.documentElement.classList.add(
+      anyLive ? "ads-live-mode" : "ads-test-mode"
+    );
   }
 
   if (document.readyState === "loading") {
@@ -102,6 +107,8 @@
     init();
   }
 
-  // Re-check if markup is injected later
-  window.TFCAds = { reload: init, mode: () => (ADSENSE_CLIENT ? "live" : "test") };
+  window.TFCAds = {
+    reload: init,
+    mode: () => (ADSENSE_CLIENT ? "live" : "test"),
+  };
 })();
