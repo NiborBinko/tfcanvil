@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://niborbinko.github.io/tfcanvil/sitemap.xml
+Sitemap: https://tfcanvil.com/sitemap.xml
