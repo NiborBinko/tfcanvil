@@ -352,11 +352,20 @@
   .faq .ans a{color:var(--accent)}
   @media (max-width:600px){.faq .srclist{column-count:1}}
 
-  /* right-hand gutter reserved for future ads */
+  /* right-hand gutter reserved for ads (see ads.css / #ad-rail) */
   @media (min-width:1400px){
     header{padding-right:318px}
     main{padding-right:318px}
+    body>#ad-banner{display:none} /* desktop uses the rail instead */
   }
+  .site-footer{
+    border-top:1px solid var(--border);margin-top:2.5rem;padding:18px 18px 2.5rem;
+    text-align:center;color:var(--muted);font-size:13px
+  }
+  .site-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:8px}
+  .site-footer a{color:var(--muted);text-decoration:none}
+  .site-footer a:hover{color:var(--accent);text-decoration:underline}
+  .site-footer .muted{margin:0;font-size:12px;opacity:.85}
   @media (max-width:760px){
     .seed input{width:130px} .search{width:150px}
   }
@@ -426,10 +435,17 @@
 ]}
 </script>
 <link rel="preload" as="image" href="banner-anvil.png" fetchpriority="high">
+<link rel="stylesheet" href="ads.css">
 <script src="data.js" defer></script>
 <script src="app.js" defer></script>
+<script src="ads.js" defer></script>
 </head>
 <body>
+<!-- Ad rail: desktop right gutter (≥1400px). Test placeholders until AdSense is live. -->
+<aside id="ad-rail" aria-label="Advertisement">
+  <div class="ad-slot" data-ad-slot data-ad-slot-id="" data-ad-width="300" data-ad-height="250" data-ad-label="Sidebar ad" data-ad-format="rectangle"></div>
+  <div class="ad-slot ad-slot--skyscraper" data-ad-slot data-ad-slot-id="" data-ad-width="300" data-ad-height="600" data-ad-label="Sidebar ad" data-ad-format="vertical"></div>
+</aside>
 <header>
   <nav class="tabs" id="tabs" aria-label="Views">
     <button type="button" class="tab" data-view="home">Home</button>
@@ -851,5 +867,18 @@
     </section>
   </div>
 </main>
+
+<!-- In-content banner (mobile + tablet; desktop shows rail above) -->
+<div id="ad-banner" class="ad-slot" data-ad-slot data-ad-slot-id="" data-ad-width="728" data-ad-height="90" data-ad-label="Banner ad" data-ad-format="horizontal" hidden></div>
+
+<footer class="site-footer">
+  <nav aria-label="Site">
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/NiborBinko/tfcanvil" rel="noopener noreferrer" target="_blank">Source</a>
+  </nav>
+  <p class="muted">Unofficial fan site · not affiliated with Mojang or TerraFirmaCraft</p>
+</footer>
 </body>
 </html>
