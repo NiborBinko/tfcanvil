@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFC Anvil Forging Guide — Steps, Targets, Alloys &amp; Ores</title>
+<meta name="description" content="How TerraFirmaCraft anvil forging works: step order, work targets, world seeds, alloy fluids, and rock layers — with a walkthrough of the TFC Forgery Companion tools.">
+<link rel="canonical" href="https://tfcanvil.com/guide.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9952701028906184"
+     crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#12151a; --panel:#1a1f27; --border:#2e3743;
+    --fg:#e6edf5; --muted:#8b98a9; --accent:#5eb0ff; --accent2:#ffc857;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(#171c24,#12151a);
+    border-bottom:1px solid var(--border);padding:14px 18px 12px}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  h2{font-size:1.05rem;margin:1.7em 0 .5em;color:var(--accent)}
+  h3{font-size:.95rem;margin:1.2em 0 .4em;color:var(--accent2)}
+  a{color:var(--accent)}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+  .muted{color:var(--muted);font-size:12.5px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:14px 16px;margin:1em 0}
+  .lede{color:var(--muted);font-size:13.5px}
+  p{margin:.7em 0}
+  ul,ol{padding-left:1.25em}
+  li{margin:.35em 0}
+  code{background:#0d1014;border:1px solid var(--border);border-radius:4px;
+    padding:.05em .35em;font-size:.9em}
+  .step{display:flex;gap:10px;margin:.6em 0;align-items:flex-start}
+  .step .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--panel);
+    border:1px solid var(--border);color:var(--accent);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  footer{border-top:1px solid var(--border);margin-top:2.2rem;padding:16px 18px 2rem;
+    color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--muted);margin:0 8px}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <strong>TFC Anvil Forgery Table</strong>
+  <span class="muted"> · unofficial fan site</span>
+</header>
+<div class="wrap">
+  <h1>TFC anvil forging guide</h1>
+  <p class="lede">How TerraFirmaCraft’s anvil works — step order, work targets, seeds,
+  alloys, and ores — and how each tool on this site maps onto those mechanics.</p>
+
+  <div class="card">
+    <p>This guide is for players who want the <b>why</b> behind the numbers on the
+    <a href="index.html">Anvil Table</a>, <a href="index.html">Alloy Calculator</a>, and
+    <a href="index.html">Rocks &amp; Ores</a> tabs. It is unofficial fan documentation for
+    TerraFirmaCraft (TFC) and the modpacks that reuse its forging rules.</p>
+  </div>
+
+  <h2>1. What the anvil actually does</h2>
+  <p>In TerraFirmaCraft you do not craft a sword or tool with a single click. You put a
+  workpiece on the anvil and apply a sequence of <b>forge actions</b> (punch, draw, hit,
+  bend, …). Each action moves a cursor along a work bar. The recipe cares about the
+  <b>final work value</b> — and often about the <b>last few actions</b>, not the whole
+  history.</p>
+  <p>That is why “just hammer until it looks done” fails on harder recipes: you can land
+  on the wrong total, or you can hit the right total with the wrong finishing steps.</p>
+
+  <h3>The rules that matter</h3>
+  <ul>
+    <li><b>Work target</b> — a number the recipe requires. The game shows it as a position
+    on the progress bar (this site prints the exact integer).</li>
+    <li><b>Step order</b> — a short sequence of actions that reaches that target under the
+    game’s rules. Shorter is safer: fewer chances to overshoot.</li>
+    <li><b>Finishing steps</b> — many recipes only inspect the last actions. The site
+    highlights those chips in gold.</li>
+    <li><b>Anvil tier</b> — copper → bronze → iron → … Higher-tier anvils unlock more
+    recipes; the table’s tier column tells you what you need before you start.</li>
+    <li><b>Materials</b> — “Made from” lists accepted inputs (tags often allow several
+    interchangeable items: ingot, double ingot, sheet, nugget chains, and so on).</li>
+  </ul>
+
+  <h2>2. World seeds and work targets</h2>
+  <p>TFC does not use one fixed target per recipe. The target is derived from the
+  <b>world seed</b> and the <b>recipe id</b> (a hash in a fixed range). Same recipe,
+  different world → different number on the bar.</p>
+  <div class="card">
+    <p><b>On this site:</b> type your seed in the box above the Anvil Table. Every row
+    recomputes immediately. Click the seed box again to re-pick an earlier seed, or
+    <b>Set default</b> so that seed loads next time. Seeds and favorites stay in
+    <em>your</em> browser only.</p>
+  </div>
+  <p>In game, read the seed from the world options (or your launcher/map tool) and paste
+  it here before you forge. If a target “looks wrong” in a pack, double-check the seed and
+  the recipe source — datapacks can rename a recipe, which changes its id and therefore its
+  target.</p>
+
+  <h2>3. Reading the recipe table</h2>
+  <div class="step"><span class="n">1</span><div><b>Filter</b> — search by item name, or open
+  <b>Mods</b> to pick a modpack preset (HTFC4, TFG Modern, HardRock TF3, …) or individual
+  recipe sources. All sources are on by default.</div></div>
+  <div class="step"><span class="n">2</span><div><b>Sort</b> — by item name, target value,
+  step count, anvil tier, or show <b>favorites only</b>.</div></div>
+  <div class="step"><span class="n">3</span><div><b>Read a row</b> — product icon, accepted
+  materials (with +N for extra tag options), step chips left→right, gold chips = what the
+  recipe inspects, gold number = exact work target.</div></div>
+  <div class="step"><span class="n">4</span><div><b>Star</b> recipes you use often; they
+  survive reloads until you clear favorites.</div></div>
+
+  <h3>Why “shortest” step order?</h3>
+  <p>The sequences shown are the shortest path the solver finds under in-game rules. That
+  matches TFC’s own optimal-step calculation. Short sequences matter because intermediate
+  steps still move the cursor — a long improvised chain can miss the target even if you
+  “feel” close. If a recipe uses <code>apply_forging_bonus</code>, following the shown
+  order is how you get <b>Perfectly Forged</b> results consistently.</p>
+
+  <h2>4. Alloy calculator (fluids)</h2>
+  <p>TFC alloys are mixed as <b>fluids</b> in a crucible, not as fixed item counts in a
+  crafting grid. 100 mB = 1 ingot. Each alloy has min/max percentage windows per metal;
+  the game checks <code>min · total ≤ component ≤ max · total</code> for every metal at once.</p>
+  <div class="card">
+    <p><b>On this site:</b> pick an alloy, type whole mB into a component to <b>lock</b> it
+    (✕ clears the lock). With one lock, the page solves ranges for everything else. Lock
+    everything and it reports the exact total, ingot equivalent, and each percentage with
+    ✓/✗ against the recipe window. Red ranges mean your locks cannot form a valid alloy.</p>
+  </div>
+  <p>Some packs (HTFC4 and others) retune ranges — for example bismuth bronze or stainless
+  steel — so the calculator uses the <b>pack’s</b> numbers when you select that preset,
+  not always vanilla TFC.</p>
+
+  <h2>5. Rocks, ores, and veins</h2>
+  <p>Ore generation in TFC is geological: rock families (sedimentary, metamorphic,
+  igneous, …) decide which veins can spawn, and veins have <b>height ranges</b> relative
+  to sea level. Surface discs on the ocean floor can also place a few metals (tin, copper,
+  gold, silver).</p>
+  <div class="card">
+    <p><b>On this site:</b> Rocks &amp; Ores lists every rock type, the veins enabled in
+    this pack’s tags, spawn heights in gold, and a surface marker where relevant. Negative
+    heights are below sea level. Dikes, gravel, kaolin, and geodes are omitted on purpose
+    — they are not mineable ore veins.</p>
+  </div>
+  <p>Use the seed box here as context for your world’s geology notes; vein placement still
+  follows world generation, not the anvil hash. The table is a reference for “what can spawn
+  in this rock,” not a full seed map.</p>
+
+  <h2>6. Modpacks: what changes, what does not</h2>
+  <ul>
+    <li><b>Does not change:</b> step rules, how targets are hashed, alloy pour math.
+    The solver works in every pack that keeps TFC forging.</li>
+    <li><b>Does change:</b> which recipes exist, their ids (renames → new targets),
+    accepted materials, and alloy ranges. KubeJS/datapacks add or replace content freely.</li>
+    <li><b>Presets on this site:</b> HardRock TF4 (original full scrape), TerraFirmaGreg-Modern,
+    HardRock TF3, TFC Reloaded, TFC Rebirth 2, ATFC Classic — 1,872 unique recipe ids
+    across 58 sources. Vanilla-style packs keep the ~280 vanilla rows.</li>
+    <li><b>GregTech packs</b> often move mid/late metals to GT machines; the anvil table
+    still covers the TFC-side recipes those packs keep.</li>
+    <li><b>Old 1.7.10 packs</b> (e.g. Terra Firma Rescue) use different generation and
+    recipes — do not expect this table to match them.</li>
+  </ul>
+
+  <h2>7. Practical forging checklist</h2>
+  <ol>
+    <li>Confirm anvil tier ≥ recipe tier.</li>
+    <li>Paste the correct <b>world seed</b> on the site.</li>
+    <li>Filter to your pack so you only see recipes you actually have.</li>
+    <li>Note the <b>gold target</b> and the <b>step chips</b> (left → right).</li>
+    <li>In game, place the correct material (check “Made from” if unsure).</li>
+    <li>Execute steps in order; watch the bar land on the target with the gold finishers.</li>
+    <li>Star the recipe if you will forge it again.</li>
+  </ol>
+
+  <h2>8. Limits of this guide</h2>
+  <p>Unofficial fan reference — not a Mojang or TerraFirmaCraft publication. Game mechanics
+  can change with pack updates; when in doubt, the pack’s own recipe files are the source
+  of truth. Found a wrong target or step order? Use
+  <a href="contact.html">Contact</a> or open a GitHub issue.</p>
+
+  <p class="muted">Related: <a href="index.html">Home / tools</a> ·
+  <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p>
+</div>
+<footer>
+  <a href="index.html">Home</a>
+  <a href="guide.html">Guide</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>

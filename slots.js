@@ -1,13 +1,20 @@
 /* TFC Anvil — ad slots
  *
  * AdSense client is set; <head> already loads adsbygoogle.js.
- * Slots with data-ad-slot-id="" stay as grey placeholders until you
- * create ad units in AdSense and paste their slot IDs into index.html.
+ *
+ * Behaviour:
+ *   - data-ad-slot-id set     → real AdSense unit
+ *   - data-ad-slot-id empty   → slot stays HIDDEN (no grey boxes for
+ *     AdSense reviewers / visitors before approval)
+ *
+ * Local grey placeholders (layout testing only) are kept in
+ * slots.placeholders.local.js (not deployed). Copy over slots.js to
+ * preview boxes, then `git checkout -- slots.js`.
  *
  * After approval:
  *   1. AdSense → Anzeigen → By ad unit → create units
  *   2. Put each unit's slot number in data-ad-slot-id="..." on index.html
- *   3. Push — placeholders for those slots turn into real ads.
+ *   3. Push — those slots become real ads.
  */
 (function () {
   "use strict";
@@ -17,22 +24,11 @@
 
   const slots = () => document.querySelectorAll("[data-ad-slot]");
 
-  function fillPlaceholder(el) {
-    el.classList.add("ad-slot", "ad-slot--placeholder");
-    if (!el.dataset.adPlaceholderDone) {
-      const w = el.getAttribute("data-ad-width") || "300";
-      const h = el.getAttribute("data-ad-height") || "250";
-      const label = el.getAttribute("data-ad-label") || "Ad";
-      el.innerHTML =
-        '<span class="ad-slot__ph">' + label + "<br>" + w + "×" + h + "</span>";
-      el.dataset.adPlaceholderDone = "1";
-    }
-    el.hidden = false;
-  }
-
-  function showAllPlaceholders() {
-    slots().forEach(fillPlaceholder);
-    document.documentElement.classList.add("ads-test-mode");
+  function hideEmpty(el) {
+    el.classList.remove("ad-slot--placeholder");
+    el.hidden = true;
+    el.innerHTML = "";
+    delete el.dataset.adPlaceholderDone;
   }
 
   function ensureAdsenseScript() {
@@ -78,10 +74,6 @@
 
   function init() {
     if (!document.querySelector("[data-ad-slot]")) return;
-    if (!ADSENSE_CLIENT || ADSENSE_CLIENT.indexOf("ca-pub-") !== 0) {
-      showAllPlaceholders();
-      return;
-    }
 
     ensureAdsenseScript();
 
@@ -92,13 +84,12 @@
         anyLive = true;
         mountRealAd(el, slotId);
       } else {
-        fillPlaceholder(el);
+        hideEmpty(el);
       }
     });
 
-    document.documentElement.classList.add(
-      anyLive ? "ads-live-mode" : "ads-test-mode"
-    );
+    document.documentElement.classList.toggle("ads-live-mode", anyLive);
+    document.documentElement.classList.remove("ads-test-mode");
   }
 
   if (document.readyState === "loading") {
@@ -109,6 +100,6 @@
 
   window.TFCAds = {
     reload: init,
-    mode: () => (ADSENSE_CLIENT ? "live" : "test"),
+    mode: () => (document.documentElement.classList.contains("ads-live-mode") ? "live" : "hidden"),
   };
 })();
